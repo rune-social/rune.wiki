@@ -9,6 +9,8 @@ To have this linear history in trunk, we strongly encourage the use of rebase in
 ## Squashing commits
 In addition to having a linear commit history, all commits in the trunk must have passed all the lint, build, unit and integration tests that existed up to that point. This means that we can't have any *partial* features in trunk. In other words, if you made 3 commits to implement a single feature, those 3 commits *MUST* be squashed into single commit when it lands on the `main` branch.
 
+If you are implementing two distinct features where one depends on another, please create two PRs. Alternatively, you can use Sapling's commit stacks as below:
+
 # Sapling
 [Sapling](https://sapling-scm.com/) is a VCS developed by Meta, which is built around the above ideas. It supports Git upstreams natively. While you don't have to use Sapling to contribute to Rune, Sapling brings some quality-of-life improvements when working with repositories following this rebase-first philosophy.
 
