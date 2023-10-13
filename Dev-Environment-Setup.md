@@ -21,8 +21,8 @@ There's also a [Git cheat sheet](https://sapling-scm.com/docs/introduction/git-c
 - `sl ssl` (***S***uper ***S***mart ***L***og) - show the relevant commits of the tree as a neat graph. (like `git log`)
 - `sl status` - like `git status`
 - `sl pull` - like `git fetch --all`. Sapling will not touch the current HEAD without `--rebase` flag.
-- `sl rebase -s <sha> -d <sha>`. Rebase the source commit (and all its stacked children) to the destination. If `-s` flag is not specified, current checkout is implied.
-- `sl goto <sha>` - like `git checkout`
+- `sl rebase -s <hash> -d <hash>`. Rebase the source commit (and all its stacked children) to the destination. If `-s` flag is not specified, current checkout is implied.
+- `sl goto <hash>` - like `git checkout`
 - `sl pr submit --draft` - submit the current commit and all its parents as a [ReviewStack](https://reviewstack.dev/)-stacked PRs. `--draft` marks the PRs as Draft.
 - `sl shelve` / `sl unshelve` - like `git stash`. You can name your shelves using the `-n` flag.
 
@@ -34,7 +34,7 @@ There's also a [Git cheat sheet](https://sapling-scm.com/docs/introduction/git-c
 4. You implement the rest of the feature. (don't forget to do `sl addremove` again if you added new files!)
 > Since we are working on the same feature, instead of creating a new commit, we simply `amend` the new changes to the commit we created in step 3.
 5. Do `sl amend`. Logically, you can think of this as "modifying the existing commit to include the new changes". 
-    - Technically speaking, this is implemented as creating a new commit and hiding the old commit under the hood. This means that the commit hash changes when you amend, so you can "undo" the amend by executing `sl goto <sha_before_amend>`.
+    - Technically speaking, this is implemented as creating a new commit and hiding the old commit under the hood. This means that the commit hash changes when you amend, so you can "undo" the amend by executing `sl goto <hash_before_amend>`.
     - If you're undoing your last command, there's a shortcut: `sl undo`.
 > To ensure your change still makes sense to any possible changes in trunk that were made while you've been working on this feature, you want to rebase often as you work.
 6. Do `sl pull && sl rebase -d main` to rebase your current changes onto main. You might find the `--interactive` flag for the `rebase` command helpful.
