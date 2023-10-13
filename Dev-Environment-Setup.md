@@ -34,7 +34,7 @@ There's also a [Git cheat sheet](https://sapling-scm.com/docs/introduction/git-c
 4. You implement the rest of the feature. (don't forget to do `sl addremove` again if you added new files!)
 > Since we are working on the same feature, instead of creating a new commit, we simply `amend` the new changes to the commit we created in step 3.
 5. Do `sl amend`. Logically, you can think of this as "modifying the existing commit to include the new changes". 
-    - Technically speaking, this is implemented as creating a new commit and hiding the old commit under the hood. This means that the commit hash changes when you amend, so you can "undo" the amend by executing `sl goto <hash_before_amend>`.
+    - Technically speaking, this is implemented as creating a new commit and hiding the old commit under the hood. This means that the commit identifier changes when you amend, so you can "undo" the amend by executing `sl goto <hash_before_amend>`.
     - If you're undoing your last command, there's a shortcut: `sl undo`.
 > To ensure your change still makes sense to any possible changes in trunk that were made while you've been working on this feature, you want to rebase often as you work.
 6. Do `sl pull && sl rebase -d main` to rebase your current changes onto main. You might find the `--interactive` flag for the `rebase` command helpful.
